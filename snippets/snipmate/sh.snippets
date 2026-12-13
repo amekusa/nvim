@@ -59,6 +59,35 @@ snippet :case-args
 		;;
 	esac
 
+snippet :case-os
+	case "\$(uname -s)" in
+	Darwin)
+		$1
+		;;
+	Linux)
+		$2
+		;;
+	*)
+		$3
+		;;
+	esac
+
+snippet :case-display-server
+	case "\${XDG_SESSION_TYPE:-}" in
+	x11)
+		$1
+		;;
+	wayland)
+		$2
+		;;
+	tty)
+		$3
+		;;
+	*)
+		$4
+		;;
+	esac
+
 snippet :cmd-output
 	\$(${1:cmd})
 
@@ -86,8 +115,14 @@ snippet :date-ymd
 snippet :date-ymd-hms
 	date +'%F %H:%M:%S'
 
-snippet :error
-	printf "[Error] $1 '%s'.\n" "\$${2:var}" >&2
+snippet /dev/null
+	/dev/null
+
+snippet :echo
+	echo "$1"
+
+snippet :echo-error
+	echo "[Error] $1." >&2
 	return 1
 
 snippet :fallback-empty
@@ -187,14 +222,21 @@ snippet :lowercase
 snippet :no-output
 	&>/dev/null
 
+snippet :os
+	$(uname -s)
+
 snippet :printf
-	printf "$1.\n"
+	printf "$1\n"
+
+snippet :printf-error
+	printf "[Error] $1 '%s'.\n" "\$${2:var}" >&2
+	return 1
 
 snippet :printf-var
-	printf "$1 '%s'.\n" "\$${2:var}"
+	printf "$1'%s'\n" "\$${2:var}"
 
 snippet :printf-var-debug
-	printf "\\$${1:var}: '%s'.\n" "\$$1"
+	printf "\\$${1:var}: '%s'\n" "\$$1"
 
 snippet :path-extension
 	\${${1:path}##*.}
@@ -213,7 +255,7 @@ snippet :prompt
 			break
 			;;
 		*)
-			printf "Answer with Y or N.\n"
+			echo "Answer with Y or N."
 			;;
 		esac
 	done

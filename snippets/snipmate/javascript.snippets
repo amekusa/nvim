@@ -4,16 +4,13 @@ snippet #!/usr/bin/env_node :shebang
 snippet .then(__=>__)
 	.then($1 => $2)
 
-snippet /**_:docblock_*/
+snippet :docblock
 	/**
 	 * $1
 	 */
 
-snippet :arrow
+snippet :fn-arrow
 	$1 => {$0}
-
-snippet :arrow-paren
-	($1) => {$0}
 
 snippet :debug-var
 	console.debug('${1:var}:', $1);
@@ -50,7 +47,7 @@ snippet :method
 	}
 
 snippet @param_{_}___-__
-	@param {${1:type}} ${2:name} - 
+	@param {${1:type}} ${2:name} -
 
 snippet @return_{_}__
 	@return {${1:type}}${2: desc}
@@ -125,4 +122,12 @@ snippet undefined
 
 snippet {@link__}
 	{@link $1}
+
+snippet try_{...}_catch...
+	try {
+		$0
+	} catch (e) {
+
+	}
+
 
